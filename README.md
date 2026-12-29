@@ -20,10 +20,13 @@ Uyarıların nedeni, uygulamanın henüz ücretli geliştirici sertifikasıyla i
 
 ## Neler var
 - 4 deck, 4 kanal mikser, dört bantlı EQ (HI, MID, LOW, SUB), 16 beat efekti
-- Scratch, tempo, sync, hot cue, loop, slip
-- Beatmatch'ten efektle çıkışa altı ders
+- Scratch, tempo, sync, loop, slip
+- 8 pad, dört pad modu: hot cue, beat (4 atlama, 4 loop), stems (vokal, melodi, bas, davul), key shift
+- Beatmatch'ten efektle çıkışa yedi ders
 - Rekordbox USB'si (Device Library) ve XML dosyası okuma, kendi parçalarını ekleme
 - Türkçe ve İngilizce
+
+Stem ayırma bilgisayarında, yapay zekâ modeli olmadan çalışır. Kabaca ayırır, vokal her parçada temiz çıkmaz.
 
 Açtığın müzikler bilgisayarından çıkmaz. Uygulama internetsiz çalışır.
 
@@ -35,7 +38,7 @@ npm install
 npm start
 ```
 
-- `web/`: simülatör (`app.js` arabirim, `engine.js` ses motoru, `rb.js` rekordbox okuyucu, `lang.js` metinler)
+- `web/`: simülatör (`app.js` arabirim, `engine.js` ses motoru, `stems.js` stem ayırma, `rb.js` rekordbox okuyucu, `lang.js` metinler)
 - `desktop/`: masaüstü penceresi (Electron)
 - `.github/workflows/release.yml`: kurulum dosyalarını üretir
 
