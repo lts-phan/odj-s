@@ -1,6 +1,5 @@
 // Türkçe asıl metin, İngilizce karşılık. Yeni dil eklemek için bu tabloyu çoğalt.
 const EN={
-"Bu pencere gerçek tam ekrana izin vermiyor, cihaz pencereyi kaplıyor. Masaüstü uygulamasında ekranın tamamını kaplar.":"This window doesn't allow real full screen, so the device fills the window. The desktop app covers the whole screen.",
 "USB tak":"Insert USB",
 "Müziğin nereden geleceğini cihazın ekranında seçtirir.":"Lets you choose where the music comes from on the device screen.",
 "Gerçek cihazda ayarları açar. Simülatörde yok.":"Opens the settings on the real device. Not in the simulator.",
@@ -19,8 +18,6 @@ const EN={
 "Liste boş. TAG ile parça ekle.":"The list is empty. Add tracks with TAG.",
 "USB girişi":"USB port",
 "Rekordbox USB'sini seç, buraya takılsın.":"Choose your rekordbox USB and it plugs in here.",
-"Tam ekrandan çık":"Exit full screen",
-"Tam ekran":"Full screen",
 "Örnek parçalar":"Sample tracks",
 "USB'deki dosyalar":"Files on the USB",
 "Parçaların sahipleri":"Track credits",
