@@ -1,0 +1,67 @@
+{
+  "name": "odj-s",
+  "productName": "ODJ-S",
+  "version": "0.1.0",
+  "description": "Open-source 4-channel DJ controller simulator",
+  "license": "MIT",
+  "author": "lts-phan",
+  "private": true,
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "web": "npx --yes serve web",
+    "dist": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "com.ltsphan.odjs",
+    "productName": "ODJ-S",
+    "files": [
+      "desktop/**",
+      "web/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "ODJ-S-Mac.${ext}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "ODJ-S-Windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "createDesktopShortcut": true
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Audio",
+      "artifactName": "ODJ-S-Linux.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
