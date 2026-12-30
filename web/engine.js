@@ -77,5 +77,7 @@ class Engine{
   this.cnt+=n}
  state(){return{p:this.d.map(d=>d.pos),v:this.d.map(d=>d.vel),pl:this.d.map(d=>d.play),pv:this.d.map(d=>d.preview),lp:this.d.map(d=>d.loop),cu:this.d.map(d=>d.cue),t:this.d.map(d=>d.tempo),l:this.d.map(d=>d.lv),m:[...this.lvl]}}
 }
-if(typeof registerProcessor==='function')registerProcessor('odjs',class extends AudioWorkletProcessor{constructor(){super();this.e=new Engine(sampleRate);this.q=0;this.port.onmessage=e=>this.e.msg(e.data)}process(_,o){this.e.process(o[0][0],o[0][1]||o[0][0]);if(++this.q%6===0)this.port.postMessage(this.e.state());return true}});
+if(typeof registerProcessor==='function')registerProcessor('odjs',class extends AudioWorkletProcessor{constructor(){super();this.e=new Engine(sampleRate);this.q=0;this.port.onmessage=e=>{if(e.data.k==='rec'){if(!e.data.v)this.flush(true);this.rec=e.data.v?new Int16Array(16384):null;this.rn=0}else this.e.msg(e.data)}}
+ // miks kaydı: ana çıkışı 16 bit stereo parçalar halinde gönderir
+ flush(end){if(this.rec){const b=this.rec.slice(0,this.rn);this.port.postMessage({rec:b,end},[b.buffer]);this.rn=0}}process(_,o){this.e.process(o[0][0],o[0][1]||o[0][0]);if(this.rec){const l=o[0][0],r=o[0][1]||l;for(let i=0;i<l.length;i++){this.rec[this.rn++]=Math.max(-1,Math.min(1,l[i]))*32767;this.rec[this.rn++]=Math.max(-1,Math.min(1,r[i]))*32767}if(this.rn>=this.rec.length)this.flush(false)}if(++this.q%6===0)this.port.postMessage(this.e.state());return true}});
 else globalThis.OdjsEngine=Engine;

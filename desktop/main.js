@@ -1,5 +1,5 @@
 // ODJ-S masaüstü penceresi. web/ klasörünü app:// adresinden, internet gerekmeden açar.
-const {app, BrowserWindow, Menu, protocol, net, shell} = require('electron');
+const {app, BrowserWindow, dialog, Menu, protocol, net, shell} = require('electron');
 const path = require('path');
 const {pathToFileURL} = require('url');
 
@@ -16,6 +16,16 @@ function open() {
   const outside = url => { if (/^https:\/\//.test(url)) shell.openExternal(url); };
   win.webContents.setWindowOpenHandler(({url}) => { outside(url); return {action: 'deny'}; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://odjs/')) { e.preventDefault(); outside(url); } });
+  // kayıt sürerken kapatılırsa sorar (Electron bu soruyu kendisi göstermez)
+  win.webContents.on('will-prevent-unload', e => {
+    const tr = app.getLocale().startsWith('tr');
+    const leave = dialog.showMessageBoxSync(win, {
+      type: 'warning', defaultId: 0, cancelId: 0,
+      buttons: tr ? ['Kayda dön', 'Kaydetmeden kapat'] : ['Keep recording', 'Close without saving'],
+      message: tr ? 'Miks kaydı sürüyor. Kapatırsan kayıt silinir.' : 'Your mix is still recording. If you close now, it will be lost.'
+    });
+    if (leave === 1) e.preventDefault();
+  });
   win.loadURL('app://odjs/index.html');
   return win;
 }

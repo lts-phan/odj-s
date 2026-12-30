@@ -22,6 +22,7 @@ Uyarıların nedeni, uygulamanın henüz ücretli geliştirici sertifikasıyla i
 - 4 deck, 4 kanal mikser, dört bantlı EQ (HI, MID, LOW, SUB), 16 beat efekti
 - Scratch, tempo, sync, loop, slip
 - 8 pad, dört pad modu: hot cue, beat (4 atlama, 4 loop), stems (vokal, melodi, bas, davul), key shift
+- Miksini WAV olarak kaydetme
 - Beatmatch'ten efektle çıkışa yedi ders
 - Bilgisayarındaki parçalarla, rekordbox USB'siyle ve rekordbox XML'iyle çalışır
 - Türkçe ve İngilizce
@@ -78,6 +79,7 @@ The warnings appear because the app is not signed with a paid developer certific
 - 4 decks, 4-channel mixer, four-band EQ, 16 beat effects
 - Scratch, tempo, sync, loops, slip
 - 8 pads with four modes: hot cue, beat, stems, key shift
+- Record your mix as WAV
 - Seven lessons, from your first track to echo out
 - Turkish and English, works offline
 
